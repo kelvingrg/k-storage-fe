@@ -1,0 +1,121 @@
+main {
+  min-height: 100vh;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 0% 0%, #d6efe8 0, transparent 40%),
+    radial-gradient(circle at 100% 100%, #ffe5c2 0, transparent 38%),
+    #f7f8fb;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  border: 1px solid #dde2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.08);
+
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: #0f172a;
+  }
+
+  p {
+    color: #475569;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+}
+
+.auth-form {
+  display: grid;
+  gap: 14px;
+
+  label {
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #1e293b;
+  }
+
+  input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+  }
+
+  button {
+    margin-top: 8px;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px;
+    background: #0f766e;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  button:hover {
+    background: #115e59;
+  }
+}
+
+.auth-switch {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 0.92rem;
+
+  button,
+  a {
+    border: 0;
+    background: transparent;
+    color: #0369a1;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+}
+
+.home-logout {
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #b91c1c;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 24px 18px;
+  }
+
+  .auth-card h1 {
+    font-size: 1.7rem;
+  }
+}
