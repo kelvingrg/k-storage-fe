@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Login from './Pages/Login'
 import Signup from './Pages/Signup'
-import Home from './Pages/Home'
+import Home from './Pages/Home' 
 
 function hasAuthToken() {
   return Boolean(localStorage.getItem('auth-token'))

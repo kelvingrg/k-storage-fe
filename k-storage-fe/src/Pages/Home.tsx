@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { getUserInfo } from '../api/queries'
-import { useLazyQuery,   } from '@apollo/client/react'
+import { useLazyQuery } from "@apollo/client/react";
+
 
 function Home() {
   const navigate = useNavigate()

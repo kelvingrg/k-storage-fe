@@ -8,21 +8,23 @@ type RequestOptions = {
   headers?: HeadersInit;
 };
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? "";
+// const API_GQL_URL = import.meta.env.VITE_GQL_URL ?? "";
+const API_SERVER_URL = import.meta.env.VITE_SERVER_URL ?? "";
+console.log(API_SERVER_URL, 'API_SERVER_URL');
 
 export function useApi<T = unknown>() {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const request = async (url: string, options: RequestOptions = {}) => {
+  const request = async (endpoint: string, options: RequestOptions = {}) => {
     const { method = "GET", body, headers } = options;
 
     setLoading(true);
     setError(null);
 
     try {
-      const response = await fetch(`${API_BASE_URL}${url}`, {
+      const response = await fetch(`${API_SERVER_URL}${endpoint}`, {
         method,
         headers: {
           "Content-Type": "application/json",
@@ -50,3 +52,16 @@ export function useApi<T = unknown>() {
 
   return { data, error, loading, request };
 }
+
+// export function useGet<T = unknown>(endpoint: string, options: Omit<RequestOptions, "method"> = {}) {
+// const [data, setData]=useState<T | null>(null)
+// const [error, setError]=useState<string | null>(null)
+// const [loading, setLoading]=useState<boolean>(false) 
+// setLoading(true)
+// setError(null)
+
+// const response = await fetch(`${API_SERVER_URL}${endpoint}`, {
+//   method: "GET",
+//   headers: {
+
+// }
